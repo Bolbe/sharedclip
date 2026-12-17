@@ -111,12 +111,10 @@ def run_daemon(cfg):
                 with lock:
                     state["data"] = payload
                 send_msg(self.request, {"ok": True})
-                print(f"Data set : {payload}")
             elif header.get("cmd") == "get":
                 with lock:
                     data = state["data"]
                 send_msg(self.request, {"ok": True}, data)
-                print(f"Data fetched: {data}")
 
     class Server(socketserver.ThreadingTCPServer):
         allow_reuse_address = True
