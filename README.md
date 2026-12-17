@@ -16,12 +16,11 @@ Usage: Ctrl+C and F5 on computer1, then F6 and Ctrl+V on computer2.
 Text is sent unencrypted; use on a trusted LAN only.
 
 # Install daemon as a service
-
+```
 mkdir -p ~/.config/systemd/user
 nano ~/.config/systemd/user/sharedclip.service
-
-=== File Content
-
+```
+```
 [Unit]
 Description=Shared clipboard facility
 After=network-online.target
@@ -40,17 +39,20 @@ RestartSec=5
 
 [Install]
 WantedBy=default.target
-
-=== EOF
-
+```
+```
 systemctl --user daemon-reload
 systemctl --user enable --now sharedclip.service
 systemctl --user restart sharedclip.service
 
 journalctl --user -u sharedclip
-
-Keyboard shortcuts:
+```
+Keyboard shortcuts:  
 F5
+```
 /bin/bash -c "source /home/fiym7331/pythonvenv/bin/activate && cd /home/fiym7331/mystuff/github/sharedclip && python sharedclip.py push"
+```
 F6
+```
 /bin/bash -c "source /home/fiym7331/pythonvenv/bin/activate && cd /home/fiym7331/mystuff/github/sharedclip && python sharedclip.py pull"
+```
