@@ -14,3 +14,35 @@ Usage: Ctrl+C and F5 on computer1, then F6 and Ctrl+V on computer2.
 (Both computers can use both shortcuts; F6 always fetches from `remote_host`.)
 
 Text is sent unencrypted; use on a trusted LAN only.
+
+# Install daemon as a service
+
+mkdir -p ~/.config/systemd/user
+nano ~/.config/systemd/user/sharedclip.service
+
+=== File Content
+
+[Unit]
+Description=Shared clipboard facility
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/fiym7331/mystuff/github/sharedclip
+
+Environment="VIRTUAL_ENV=/home/fiym7331/pythonvenv"
+Environment="PATH=/home/fiym7331/pythonvenv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/bin"
+
+ExecStart=python sharedclip.py daemon
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
+
+=== EOF
+
+systemctl --user daemon-reload
+systemctl --user enable --now sharedclip.service
+systemctl --user restart sharedclip.service
