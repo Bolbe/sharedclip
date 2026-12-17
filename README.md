@@ -46,3 +46,11 @@ WantedBy=default.target
 systemctl --user daemon-reload
 systemctl --user enable --now sharedclip.service
 systemctl --user restart sharedclip.service
+
+journalctl --user -u sharedclip
+
+Keyboard shortcuts:
+F5
+/bin/bash -c "source /home/fiym7331/pythonvenv/bin/activate && cd /home/fiym7331/mystuff/github/sharedclip && python sharedclip.py push"
+F6
+/bin/bash -c "source /home/fiym7331/pythonvenv/bin/activate && cd /home/fiym7331/mystuff/github/sharedclip && python sharedclip.py pull"
